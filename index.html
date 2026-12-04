@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>POA PRA TI | Descubra Porto Alegre</title>
+<link rel="stylesheet" href="css/poaprati.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<header class="header">
+<a href="#" class="logo" onclick="page('inicio')">
+<span>POA</span> PRA TI<span class="logo-dot">.</span>
+</a>
+<nav>
+<button class="nav-link active" data-page="inicio">Início</button>
+<button class="nav-link" data-page="eventos">Eventos</button>
+<button class="nav-link" data-page="mapa">Mapa</button>
+<button class="nav-link" data-page="sobre">Sobre</button>
+</nav>
+<a href="#eventos" class="header-button" onclick="page('eventos')">
+Explorar eventos ↗
+</a>
+</header>
+<main>
+<!-- INÍCIO -->
+<section id="inicio" class="page active">
+<section class="hero">
+<div class="hero-content">
+<span class="tag">📍 PORTO ALEGRE - RS</span>
+<h1>
+Sua cidade.<br>
+<span>Suas experiências.</span>
+</h1>
+<p>
+Descubra shows, cultura, esportes e lugares incríveis
+para aproveitar Porto Alegre.
+</p>
+<div class="hero-actions">
+<button class="primary-button" onclick="page('eventos')">
+Descobrir eventos →
+</button>
+<button class="outline-button" onclick="page('mapa')">
+Explorar mapa
+</button>
+</div>
+</div>
+<div class="hero-decoration">
+<div class="hero-card">
+<span>✨</span>
+<h3>Viva POA!</h3>
+<p>Tem sempre algo novo para descobrir.</p>
+</div>
+</div>
+</section>
+<section class="section">
+<div class="section-heading">
+<div>
+<span class="eyebrow">EXPLORE</span>
+<h2>O que você procura?</h2>
+</div>
+<p>Escolha uma categoria e encontre sua próxima experiência.</p>
+</div>
+<div class="categories">
+<button class="category cat-purple" onclick="filterCategory('Shows')">
+🎤 <span>Shows</span>
+</button>
+<button class="category cat-blue" onclick="filterCategory('Esportes')">
+⚽ <span>Esportes</span>
+</button>
+<button class="category cat-orange" onclick="filterCategory('Cultura')">
+🎨 <span>Cultura</span>
+</button>
+<button class="category cat-green" onclick="filterCategory('Lazer')">
+🌳 <span>Lazer</span>
+</button>
+<button class="category cat-pink" onclick="filterCategory('Cursos')">
+📚 <span>Cursos</span>
+</button>
+<button class="category cat-yellow" onclick="filterCategory('Gratuitos')">
+🎁 <span>Gratuitos</span>
+</button>
+</div>
+</section>
+<section class="section">
+<div class="section-heading">
+<div>
+<span class="eyebrow">SELECIONADOS</span>
+<h2>Destaques para você</h2>
+</div>
+<button class="text-button" onclick="page('eventos')">
+Ver todos →
+</button>
+</div>
+<div id="featuredGrid" class="event-grid"></div>
+</section>
+<section class="banner">
+<div>
+<span>📍 DESCUBRA PORTO ALEGRE</span>
+<h2>Tem muita coisa acontecendo por aqui!</h2>
+<p>Encontre seu próximo rolê e aproveite a cidade.</p>
+</div>
+<button onclick="page('mapa')">Ver mapa →</button>
+</section>
+</section>
+<!-- EVENTOS -->
+<section id="eventos" class="page">
+<section class="page-heading">
+<span class="eyebrow">ENCONTRE SEU PRÓXIMO ROLÊ</span>
+<h1>Todos os eventos</h1>
+<p>Explore opções para aproveitar Porto Alegre.</p>
+</section>
+<div class="filters">
+<input type="text" id="search" placeholder="🔎 Buscar evento ou lugar...">
+<select id="categoryFilter">
+<option value="Todos">Todas as categorias</option>
+<option value="Shows">Shows</option>
+<option value="Esportes">Esportes</option>
+<option value="Cultura">Cultura</option>
+<option value="Lazer">Lazer</option>
+<option value="Cursos">Cursos</option>
+</select>
+<select id="priceFilter">
+<option value="Todos">Todos os preços</option>
+<option value="Gratis">Gratuitos</option>
+<option value="Pago">Pagos</option>
+</select>
+<select id="sortFilter">
+<option value="default">Ordem padrão</option>
+<option value="cheap">Menor preço</option>
+<option value="expensive">Maior preço</option>
+</select>
+</div>
+<p id="resultCount" class="result-count"></p>
+<div id="allEventsGrid" class="event-grid"></div>
+</section>
+<!-- MAPA -->
+<section id="mapa" class="page">
+<section class="page-heading">
+<span class="eyebrow">EXPLORE A CIDADE</span>
+<h1>Mapa de experiências</h1>
+<p>Confira alguns lugares de Porto Alegre.</p>
+</section>
+<div class="map-container">
+<div class="map-info">
+<h3>📍 Lugares em destaque</h3>
+<p>Selecione um local para ver os detalhes.</p>
+<div id="mapList"></div>
+</div>
+<div class="illustrative-map" id="mapArea">
+<div class="map-label label-center">PORTO ALEGRE</div>
+<div class="map-water">GUAÍBA</div>
+<div id="mapPins"></div>
+</div>
+</div>
+<p class="map-warning">
+Mapa ilustrativo. As posições não representam coordenadas reais.
+</p>
+</section>
+<!-- SOBRE -->
+<section id="sobre" class="page">
+<section class="about">
+<span class="eyebrow">SOBRE O PROJETO</span>
+<h1>Conheça o <span>POA PRA TI.</span></h1>
+<p>
+O POA PRA TI é um projeto criado para facilitar a descoberta
+de eventos, atividades e experiências em Porto Alegre.
+</p>
+<p>
+A ideia é reunir diferentes opções em um só lugar, ajudando
+moradores e visitantes a encontrar coisas interessantes
+para fazer na cidade.
+</p>
+<div class="about-cards">
+<div>
+<span>🎤</span>
+<h3>Descubra</h3>
+<p>Conheça novos eventos.</p>
+</div>
+<div>
+<span>🗺️</span>
+<h3>Explore</h3>
+<p>Encontre novos lugares.</p>
+</div>
+<div>
+<span>💛</span>
+<h3>Aproveite</h3>
+<p>Viva experiências.</p>
+</div>
+</div>
+</section>
+</section>
+</main>
+<footer class="footer">
+<a href="#" class="logo"><span>POA</span> PRA TI<span class="logo-dot">.</span></a>
+<p>Feito para quem gosta de viver Porto Alegre. 💛</p>
+<small>Arthur Lemos de Almeida e Nathan Bengua.</small>
+</footer>
+<!-- MODAL DO EVENTO -->
+<div id="modal" class="overlay" hidden>
+<article class="modal">
+<button id="close" class="close">×</button>
+<div class="modalPic"></div>
+<div class="modalText">
+<small id="mcat"></small>
+<h2 id="mtitle"></h2>
+<p id="mdate"></p>
+<p id="mplace"></p>
+<p id="mdesc"></p>
+<div class="modalFoot">
+<b id="mprice"></b>
+<button id="agenda" class="dark">
+＋ Adicionar à minha agenda
+</button>
+</div>
+</div>
+</article>
+</div>
+<div id="toast" class="toast"></div>
+<script src="js/poaprati.js"></script>
+</body>
+</html>
